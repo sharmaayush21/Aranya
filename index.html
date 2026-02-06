@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aranya</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#e63946;
+  --text:#3a1d2d;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* ===== SCREENS ===== */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:url("background.jpg") center/cover no-repeat;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .7s ease;
+}
+
+.screen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.65);
+}
+
+.screen.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* ===== CARD ===== */
+.card{
+  position:relative;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);
+  border-radius:28px;
+  padding:70px 60px;
+  max-width:650px;
+  width:90%;
+  box-shadow:0 40px 100px rgba(0,0,0,0.25);
+  animation:fadeUp .7s ease;
+  text-align:center;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+h1,h2{
+  color:var(--primary);
+  font-weight:500;
+}
+
+h1{
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+h2{
+  font-size:26px;
+  margin-bottom:20px;
+}
+
+p{
+  font-size:18px;
+  line-height:1.9;
+  color:var(--text);
+  margin-bottom:36px;
+}
+
+/* ===== BUTTON ===== */
+button{
+  padding:14px 44px;
+  border:none;
+  border-radius:32px;
+  background:var(--primary);
+  color:white;
+  font-size:16px;
+  font-weight:500;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 28px rgba(230,57,70,.35);
+}
+
+/* ===== SLIDESHOW FRAME ===== */
+.frame{
+  background:white;
+  padding:14px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  display:inline-block;
+}
+
+.frame img{
+  width:100%;
+  max-width:360px;
+  border-radius:16px;
+  transition:opacity .4s ease;
+}
+
+/* Bigger image on laptops */
+@media (min-width:900px){
+  .frame img{
+    max-width:420px;
+  }
+}
+
+/* ===== FADE-IN LETTER ===== */
+.fade-in{
+  opacity:0;
+  animation:softFade 2.5s ease forwards;
+}
+
+@keyframes softFade{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== NO BUTTON ===== */
+#noBtn{
+  position:absolute;
+}
+
+/* ===== HEARTS ===== */
+.heart-float{
+  position:fixed;
+  bottom:-20px;
+  font-size:24px;
+  color:#e63946;
+  animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="s1" class="screen active">
+  <div class="card">
+    <h1>Hey Aranya</h1>
+    <p>Here is something for you.</p>
+    <button onclick="go(2)">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 2 SLIDESHOW -->
+<div id="s2" class="screen">
+  <div class="card">
+    <p style="font-size:22px;">Here is my baby.</p>
+
+    <div class="frame">
+      <img id="girlSlide" src="girl2.jpg" alt="Aranya">
+    </div>
+
+    <br><br>
+    <button onclick="go(3)">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 3 LETTER -->
+<div id="s3" class="screen">
+  <div class="card">
+    <p class="fade-in" style="text-align:left;">
+      <strong>Hey Aranya,</strong><br><br>
+
+      thank you for everything you’ve made me feel —
+      for loving someone like me,
+      for standing my endless <em>“aur batao”</em>,
+      for tolerating me,
+      and for so many things.
+      <br><br>
+
+      We’ve been together for more than <strong>500 days</strong>,
+      and there hasn’t been a single day
+      when you weren’t on my mind.
+      <br><br>
+
+      I’m so grateful to have you in my life, my baby.
+      <br><br>
+
+      I want to write more,
+      <em>par I don’t know likhte kaise hain</em>.
+      <br><br>
+
+      <span style="opacity:0.8;">
+        To the prettiest girl —
+      </span><br>
+      <strong>from Ayush :)</strong>
+    </p>
+
+    <button onclick="go(4)">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 4 QUESTION -->
+<div id="s4" class="screen">
+  <div class="card">
+    <h2>Will you be my Valentine?</h2>
+    <button onclick="yes()">Yes ❤️</button>
+    <br><br>
+    <button id="noBtn" onmouseover="moveNo()">No</button>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll(".screen")
+    .forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+}
+
+/* ===== SIMPLE SLIDESHOW (4s per image) ===== */
+const girls=[
+  "girl2.jpg",
+  "girl3.jpg",
+  "girl4.jpg"
+];
+
+let i=0;
+
+setTimeout(()=>{
+  setInterval(()=>{
+    const img=document.getElementById("girlSlide");
+    if(img){
+      img.style.opacity=0;
+      setTimeout(()=>{
+        i=(i+1)%girls.length;
+        img.src=girls[i];
+        img.style.opacity=1;
+      },400);
+    }
+  },4000);
+},800);
+
+/* ===== NO BUTTON ===== */
+function moveNo(){
+  const b=document.getElementById("noBtn");
+  b.style.top=Math.random()*70+"%";
+  b.style.left=Math.random()*70+"%";
+}
+
+/* ===== YES ===== */
+function yes(){
+  document.body.innerHTML=`
+    <div style="
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#fff;
+      text-align:center;
+    ">
+      <h1 style="color:#e63946;font-size:48px;">
+        Thank you baby, I love you so much ❤️
+      </h1>
+    </div>
+  `;
+
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart-float";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },500);
+}
+</script>
+
+</body>
+</html>
